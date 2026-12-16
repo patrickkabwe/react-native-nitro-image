@@ -16,11 +16,9 @@ import type { HybridObject } from 'react-native-nitro-modules'
  *
  * `A` means alpha, `X` means placeholder - skip alpha.
  *
- * @note On some platforms (such as Android) Pixel Formats are specified as the order of pixels inside an `Int`.
- * For example, [`Bitmap.Config.ARGB_888`](https://developer.android.com/reference/android/graphics/Bitmap.Config)
- * means "`0xAARRGGBB`" when read as an `Int`, but when read as bytes, it depends on the OS' endianess. On most
- * modern OS (ARM64), the byte order is little-endian, which would flip the `ARGB_8888` format to be read as
- * `[B, G, R, A]` instead. This is why a `Bitmap` that is in `ARGB_8888` config will return `BGRA` here in Nitro Image.
+ * @note Pixel formats describe the literal byte order in memory. For example,
+ * Android's [`Bitmap.Config.ARGB_8888`](https://developer.android.com/reference/android/graphics/Bitmap.Config)
+ * exports bytes as `[R, G, B, A]`, so Nitro Image reports it as `RGBA`.
  */
 export type PixelFormat =
   | 'ARGB'
@@ -70,8 +68,8 @@ export interface Image
 
   /**
    * Returns an {@linkcode ArrayBuffer} containing the raw pixel data of the Image.
-   * @note Raw pixel data is either in {@linkcode PixelFormat | 'ARGB'} or
-   * {@linkcode PixelFormat | 'BGRA'} format, depending on the OS' endianess.
+   * @note Raw pixel data can be returned in different {@linkcode PixelFormat | pixel formats}
+   * depending on the platform and native image backing store.
    * @param allowGpu If `allowGpu` is set to `true`, the returned buffer might
    * be a `HardwareBuffer` (a GPU-buffer) on Android. By default, it is `false`.
    * @example

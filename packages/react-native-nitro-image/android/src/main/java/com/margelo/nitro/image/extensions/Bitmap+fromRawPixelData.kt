@@ -39,8 +39,8 @@ fun bitmapFromRawPixelData(data: RawPixelData, allowGpu: Boolean): Bitmap {
     val totalLength = data.buffer.size
     val bytesPerRow = totalLength / h
     val bytesPerPixel = bytesPerRow / w
-    if (data.pixelFormat == PixelFormat.BGRA && bytesPerPixel == 4) {
-        // FAST PATH: Source came from ARGB_8888 Bitmap bytes -> reinterpret as Ints with little endian
+    if (data.pixelFormat == PixelFormat.RGBA && bytesPerPixel == 4) {
+        // FAST PATH: Source bytes already match Android ARGB_8888 bitmap memory.
         val buffer = data.buffer.getBuffer(false).slice().order(java.nio.ByteOrder.LITTLE_ENDIAN)
         val source = buffer.asIntBuffer()
         val bitmap = createBitmap(w, h, Bitmap.Config.ARGB_8888)

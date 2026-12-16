@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'react-native-harness'
+import { Platform } from 'react-native'
 import type { PixelFormat, RawPixelData } from 'react-native-nitro-image'
 import { Images } from 'react-native-nitro-image'
 
@@ -152,6 +153,9 @@ describe('Image - toRawPixelData declares the physical byte order', () => {
     const raw = image.toRawPixelData()
     expect(raw.width).toBe(WIDTH)
     expect(raw.height).toBe(HEIGHT)
+    if (Platform.OS === 'android') {
+      expect(raw.pixelFormat).toBe('RGBA')
+    }
     expect(raw.pixelFormat).not.toBe('unknown')
     expectDistinct(raw)
   })
